@@ -1,5 +1,15 @@
+import colors from 'colors'
 const logger = (req, res, next) => {
-    console.log(`${req.method} ${req.protocol}://${req.get('host')}${req.originalUrl}`);
+    const methodColors = {
+        GET: 'brightGreen',
+        POST: 'brightYellow',
+        PUT: 'brightBlue',
+        PATCH: 'brightMagenta',
+        DELETE: 'brightRed'
+    }
+
+    const color = methodColors[req.method]; 
+    console.log(`${req.method} ${req.protocol}://${req.get('host')}${req.originalUrl}`[color]);
     next();
 }
 
