@@ -2,14 +2,21 @@ import express from 'express'
 import {fileURLToPath} from 'url'
 import path from 'node:path'
 import names from './routes/names.js'
+import logger from './middleware/logger.js'
+import errorHandler from './middleware/error.js'
+import notFound from './middleware/notFound.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const app = express()
 const port = process.env.PORT || 3000;
 
 // app.use(express.static(path.join(__dirname, 'public')))
-
+app.use(express.json())
+app.use(express.urlencoded({ extended: true }))
+app.use(logger)
 app.use('/api/names', names)
+app.use(notFound)
+app.use(errorHandler)
 
 
 app.listen(port, () => {
