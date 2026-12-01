@@ -70,7 +70,7 @@ router.delete('/:id', (req, res, next) => {
         error.status = 404;
         return next(error)
     }
-    
+
     names = names.filter((name) => name.id !== id);
     res.status(200).json(names)
 })
